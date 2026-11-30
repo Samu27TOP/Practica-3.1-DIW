@@ -1,0 +1,97 @@
+@use "globals" as *;
+
+// 3 columnas: marca + 2 de enlaces
+.site-footer {
+  background-color: $semantic-surface-default;
+  border-top: 1px solid rgba($semantic-border, 0.5);
+  margin-top: $space-64;
+  padding: $space-48 0 $space-32;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 6fr 3fr 3fr;
+    gap: $space-40;
+    padding-bottom: $space-40;
+
+    @include respond-to("medium") {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @include respond-to("small") {
+      grid-template-columns: 1fr;
+      gap: $space-32;
+    }
+  }
+
+  &__brand {
+    @include flex-column($space-16);
+    max-width: 440px;
+
+    &-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: $space-12;
+      font-family: $font-heading;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: $semantic-text-primary;
+
+      img {
+        width: 30px;
+        height: 30px;
+        border-radius: $radius-8;
+      }
+    }
+
+    p {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: $semantic-text-secondary;
+    }
+  }
+
+  &__column {
+    @include flex-column($space-12);
+
+    h4 {
+      font-family: $font-body;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: $semantic-text-primary;
+      margin-bottom: $space-4;
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      @include flex-column($space-8);
+    }
+
+    a {
+      font-size: 0.875rem;
+      color: $semantic-text-secondary;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $semantic-text-primary;
+      }
+    }
+  }
+
+  // copyright y legales
+  &__bottom {
+    border-top: 1px solid rgba($semantic-border, 0.6);
+    padding-top: $space-24;
+    @include flex-between;
+    flex-wrap: wrap;
+    gap: $space-16;
+
+    p {
+      font-size: 0.75rem;
+      color: $semantic-text-secondary;
+    }
+  }
+}

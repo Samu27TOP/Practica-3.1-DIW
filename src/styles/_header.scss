@@ -1,0 +1,151 @@
+@use "globals" as *;
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: rgba($semantic-surface-default, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba($semantic-border, 0.6);
+
+  &__inner {
+    @include flex-between;
+    height: 80px;
+    gap: $space-24;
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-12;
+    font-family: $font-heading;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    color: $semantic-text-primary;
+    flex-shrink: 0;
+
+    img {
+      width: 32px;
+      height: 32px;
+      border-radius: $radius-8;
+      object-fit: cover;
+    }
+  }
+
+  &__nav {
+    background-color: $semantic-bg-default;
+    border: 1px solid rgba($semantic-border, 0.5);
+    border-radius: $radius-12;
+    padding: $space-4;
+
+    ul {
+      display: flex;
+      align-items: center;
+      gap: $space-4;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      display: block;
+      padding: $space-8 $space-16;
+      border-radius: $radius-8;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: $semantic-text-secondary;
+      transition: color 0.2s ease, background-color 0.2s ease;
+
+      &:hover,
+      &.is-active {
+        color: $semantic-text-primary;
+        background-color: rgba($semantic-surface-raised, 0.8);
+      }
+    }
+
+    @include respond-to("tablet-down") {
+      display: none;
+      position: absolute;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      padding: $space-16;
+      background-color: $semantic-surface-default;
+      border-bottom: 1px solid $semantic-border;
+
+      &.is-open {
+        display: block;
+      }
+
+      ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: $space-8;
+      }
+
+      a {
+        padding: $space-12 $space-16;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $space-16;
+    flex-shrink: 0;
+  }
+
+  &__contact {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $semantic-text-secondary;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $semantic-text-primary;
+    }
+
+    @include respond-to("small") {
+      display: none;
+    }
+  }
+
+  &__avatar {
+    @include flex-center;
+    width: 34px;
+    height: 34px;
+    border-radius: $radius-full;
+    background-color: $semantic-surface-raised;
+    border: 1px solid $semantic-border;
+    color: $semantic-text-secondary;
+    transition: border-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      border-color: $semantic-action-default;
+      color: $semantic-text-primary;
+    }
+  }
+
+  &__toggle {
+    @include flex-center;
+    display: none;
+    width: 40px;
+    height: 40px;
+    background-color: $semantic-surface-raised;
+    border: 1px solid $semantic-border;
+    border-radius: $radius-8;
+    color: $semantic-text-primary;
+    cursor: pointer;
+
+    @include respond-to("tablet-down") {
+      display: flex;
+    }
+  }
+}

@@ -1,0 +1,107 @@
+$primitive-dark-950: #080b14;
+$primitive-dark-900: #101522;
+$primitive-dark-800: #192033;
+$primitive-dark-700: #29324a;
+
+$primitive-violet-500: #7c5cfc;
+$primitive-violet-400: #967bff;
+$primitive-violet-600: #6547db;
+
+$primitive-lime-400: #b7f34a;
+$primitive-cyan-400: #45d7ff;
+$primitive-slate-300: #a9b2c7;
+$primitive-white-0: #ffffff;
+
+$semantic-bg-default: $primitive-dark-950;
+$semantic-surface-default: $primitive-dark-900;
+$semantic-surface-raised: $primitive-dark-800;
+$semantic-border: $primitive-dark-700;
+
+$semantic-text-primary: $primitive-white-0;
+$semantic-text-secondary: $primitive-slate-300;
+
+$semantic-action-default: $primitive-violet-500;
+$semantic-action-hover: $primitive-violet-400;
+$semantic-action-pressed: $primitive-violet-600;
+
+$semantic-accent: $primitive-lime-400;
+$semantic-info: $primitive-cyan-400;
+
+$primary-color: $semantic-action-default;
+$secondary-color: $semantic-accent;
+$neutral-color: $semantic-bg-default;
+$base-spacing: 1rem;
+
+$font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
+$font-body: "Inter", system-ui, -apple-system, sans-serif;
+$font-stack: $font-body;
+
+$type-sizes: (
+  "display": 3.5rem,
+  "h1": 2.5rem,
+  "h2": 1.75rem,
+  "h3": 1.25rem,
+  "body-l": 1.125rem,
+  "body": 1rem,
+  "label": 0.875rem,
+  "caption": 0.75rem
+);
+
+$type-line-heights: (
+  "display": 4rem,
+  "h1": 3rem,
+  "h2": 2.25rem,
+  "h3": 1.75rem,
+  "body-l": 1.75rem,
+  "body": 1.5rem,
+  "label": 1.25rem,
+  "caption": 1rem
+);
+
+$space-4: 0.25rem;
+$space-8: 0.5rem;
+$space-12: 0.75rem;
+$space-16: 1rem;
+$space-20: 1.25rem;
+$space-24: 1.5rem;
+$space-32: 2rem;
+$space-40: 2.5rem;
+$space-48: 3rem;
+$space-64: 4rem;
+$space-80: 5rem;
+
+$spacings: (
+  "4": $space-4,
+  "8": $space-8,
+  "12": $space-12,
+  "16": $space-16,
+  "20": $space-20,
+  "24": $space-24,
+  "32": $space-32,
+  "40": $space-40,
+  "48": $space-48,
+  "64": $space-64,
+  "80": $space-80
+);
+
+$radius-4: 4px;
+$radius-8: 8px;
+$radius-12: 12px;
+$radius-16: 16px;
+$radius-24: 24px;
+$radius-full: 9999px;
+
+$radii: (
+  "sm": $radius-4,
+  "md": $radius-8,
+  "lg": $radius-12,
+  "xl": $radius-16,
+  "2xl": $radius-24,
+  "full": $radius-full
+);
+
+$grid-columns: 12;
+$grid-margin: 80px;
+$grid-gutter: 24px;
+$container-max-width: 1280px;
+$container-wide-width: 1760px;

@@ -1,0 +1,145 @@
+@use "sass:map";
+@use "globals" as *;
+
+html {
+  font-size: 16px;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: $font-body;
+  line-height: 1.5;
+  background-color: $semantic-bg-default;
+  color: $semantic-text-primary;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-heading;
+  margin: 0;
+  color: $semantic-text-primary;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 $space-24;
+
+  @include respond-to("small") {
+    padding: 0 $space-16;
+  }
+}
+
+.container--wide {
+  max-width: $container-wide-width;
+  margin: 0 auto;
+  padding: 0 $grid-margin;
+
+  @include respond-to("medium") {
+    padding: 0 $space-32;
+  }
+
+  @include respond-to("small") {
+    padding: 0 $space-16;
+  }
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat($grid-columns, minmax(0, 1fr));
+  gap: $grid-gutter;
+
+  @include respond-to("tablet-down") {
+    gap: $space-16;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -$space-12;
+}
+
+.col {
+  flex: 1;
+  padding: $space-12;
+}
+
+.col-4 {
+  flex: 0 0 33.3333%;
+  max-width: 33.3333%;
+  padding: $space-12;
+
+  @include respond-to("medium") {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  @include respond-to("small") {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+.col-6 {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding: $space-12;
+
+  @include respond-to("small") {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+.col-12 {
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding: $space-12;
+}
+
+@each $name, $value in $spacings {
+  .mt-#{$name} {
+    margin-top: $value;
+  }
+
+  .mb-#{$name} {
+    margin-bottom: $value;
+  }
+
+  .p-#{$name} {
+    padding: $value;
+  }
+}
+
+main {
+  flex: 1;
+  padding-top: 81px;
+}

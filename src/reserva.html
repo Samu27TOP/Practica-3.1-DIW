@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reservar Sesión — Nightfall Escape</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container--wide site-header__inner">
+        <a href="./index.html" class="site-header__brand">
+          <img src="./assets/logo-nightfall.png" alt="Logo Nightfall Escape" />
+          <span>Nightfall Escape</span>
+        </a>
+
+        <nav class="site-header__nav" id="main-nav" aria-label="Navegación principal">
+          <ul>
+            <li><a href="./index.html">Inicio</a></li>
+            <li><a href="./index.html#experiencias">Experiencias</a></li>
+            <li><a href="./index.html#tarifas">Tarifas y Bonos</a></li>
+            <li><a href="./reserva.html" class="is-active">Reservar</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <a href="#footer" class="site-header__contact">Contacto</a>
+          <a href="./reserva.html" class="site-header__avatar" aria-label="Mi reserva">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="site-header__toggle"
+            id="nav-toggle"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="reserva-page">
+      <div class="container">
+        <section class="selected-room" aria-label="Sala seleccionada">
+          <div class="selected-room__info">
+            <img id="room-thumb" src="./assets/sala-archivo.png" alt="El Secreto del Archivo de Indias" />
+            <div>
+              <div class="selected-room__tag" id="room-difficulty">Dificultad Alta</div>
+              <h1 id="room-title">El Secreto del Archivo de Indias</h1>
+              <div class="selected-room__duration" id="room-duration">◷ 60 min · 2-6 Escapistas</div>
+            </div>
+          </div>
+          <a href="./index.html#experiencias" class="selected-room__change">Cambiar sala</a>
+        </section>
+
+        <div class="reserva-grid">
+          <section class="booking-workspace" aria-label="Selección de fecha y turno">
+            <div class="booking-workspace__header">
+              <div>
+                <h2>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  Selecciona Fecha y Turno
+                </h2>
+                <p>Sesiones con iluminación reactiva y audio 360 binaural.</p>
+              </div>
+
+              <div class="booking-workspace__legend">
+                <span><i style="background-color: #7c5cfc;"></i> Seleccionado</span>
+                <span><i style="background-color: #b7f34a;"></i> Disponible</span>
+                <span><i style="background-color: #29324a;"></i> Lleno</span>
+              </div>
+            </div>
+
+            <div class="booking-workspace__panels">
+              <div class="calendar-card">
+                <div class="calendar-card__top">
+                  <strong>Octubre 2026 <span>(Temporada Misterio)</span></strong>
+                  <div class="calendar-card__nav">
+                    <button type="button" aria-label="Mes anterior">‹</button>
+                    <button type="button" aria-label="Mes siguiente">›</button>
+                  </div>
+                </div>
+
+                <div class="calendar-card__weekdays" aria-hidden="true">
+                  <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                </div>
+
+                <div class="calendar-card__days" id="calendar-days">
+                  <button type="button" class="day-btn is-muted" disabled>28</button>
+                  <button type="button" class="day-btn is-muted" disabled>29</button>
+                  <button type="button" class="day-btn is-muted" disabled>30</button>
+                  <button type="button" class="day-btn is-muted" disabled>1</button>
+                  <button type="button" class="day-btn is-muted" disabled>2</button>
+                  <button type="button" class="day-btn is-muted" disabled>3</button>
+                  <button type="button" class="day-btn is-muted" disabled>4</button>
+
+                  <button type="button" class="day-btn is-muted" disabled>5</button>
+                  <button type="button" class="day-btn is-muted" disabled>6</button>
+                  <button type="button" class="day-btn is-muted" disabled>7</button>
+                  <button type="button" class="day-btn is-muted" disabled>8</button>
+                  <button type="button" class="day-btn is-muted" disabled>9</button>
+                  <button type="button" class="day-btn is-muted" disabled>10</button>
+                  <button type="button" class="day-btn is-muted" disabled>11</button>
+
+                  <button type="button" class="day-btn is-muted" disabled>12</button>
+                  <button type="button" class="day-btn is-muted" disabled>13</button>
+                  <button type="button" class="day-btn is-muted" disabled>14</button>
+                  <button type="button" class="day-btn is-muted" disabled>15</button>
+                  <button type="button" class="day-btn is-muted" disabled>16</button>
+                  <button type="button" class="day-btn is-muted" disabled>17</button>
+                  <button type="button" class="day-btn is-muted" disabled>18</button>
+
+                  <button type="button" class="day-btn" data-day="19">19</button>
+                  <button type="button" class="day-btn" data-day="20">20</button>
+                  <button type="button" class="day-btn" data-day="21">21</button>
+                  <button type="button" class="day-btn" data-day="22">22</button>
+                  <button type="button" class="day-btn is-available" data-day="23">23</button>
+                  <button type="button" class="day-btn is-selected" data-day="24">24</button>
+                  <button type="button" class="day-btn is-available" data-day="25">25</button>
+
+                  <button type="button" class="day-btn" data-day="26">26</button>
+                  <button type="button" class="day-btn" data-day="27">27</button>
+                  <button type="button" class="day-btn" data-day="28">28</button>
+                  <button type="button" class="day-btn" data-day="29">29</button>
+                  <button type="button" class="day-btn is-available" data-day="30">30</button>
+                  <button type="button" class="day-btn is-available" data-day="31">31</button>
+                  <button type="button" class="day-btn is-muted" disabled>1</button>
+                </div>
+              </div>
+
+              <div class="slots-card">
+                <div class="slots-card__header">
+                  <h3>Horarios Disponibles</h3>
+                  <span id="selected-day-badge">24 Oct</span>
+                </div>
+
+                <div class="slots-card__list" id="slots-list">
+                  <button type="button" class="slot-btn" data-time="16:30 h">
+                    <span>16:30 h</span>
+                    <span class="slot-btn__tag">Estándar</span>
+                  </button>
+                  <button type="button" class="slot-btn" data-time="18:00 h">
+                    <span>18:00 h</span>
+                    <span class="slot-btn__tag slot-btn__tag--lime">2 plazas libres</span>
+                  </button>
+                  <button type="button" class="slot-btn is-selected" data-time="19:30 h">
+                    <span>19:30 h</span>
+                    <span class="badge badge--recommended">Recomendado</span>
+                  </button>
+                  <button type="button" class="slot-btn" data-time="21:00 h">
+                    <span>21:00 h</span>
+                    <span class="slot-btn__tag slot-btn__tag--cyan">Blacklight UV</span>
+                  </button>
+                  <button type="button" class="slot-btn" data-time="22:30 h">
+                    <span>22:30 h</span>
+                    <span class="slot-btn__tag">Sesión Golfa</span>
+                  </button>
+                </div>
+
+                <div class="slots-card__note">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                  <p>
+                    Las sesiones a partir de las 21:00 h activan acertijos UV ampliados sin coste adicional.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="summary-panel" aria-label="Resumen de tu reserva">
+            <h2>Resumen</h2>
+
+            <div class="summary-panel__mission">
+              <small>Misión Seleccionada</small>
+              <strong id="summary-room">El Secreto del Archivo de Indias</strong>
+            </div>
+
+            <div class="summary-panel__details">
+              <div class="summary-panel__row">
+                <span>Fecha</span>
+                <strong id="summary-date">24 Octubre 2026</strong>
+              </div>
+              <div class="summary-panel__row">
+                <span>Turno</span>
+                <strong id="summary-time">19:30 h</strong>
+              </div>
+              <div class="summary-panel__row">
+                <span>Jugadores</span>
+                <strong id="summary-players">4 Escapistas</strong>
+              </div>
+            </div>
+
+            <div class="summary-panel__row">
+              <span id="summary-tickets-label">4x Entrada General (22,00 €)</span>
+              <strong id="summary-subtotal">88,00 €</strong>
+            </div>
+            <div class="summary-panel__row summary-panel__row--discount">
+              <span>Descuento Reserva Online</span>
+              <strong>-5,00 €</strong>
+            </div>
+            <div class="summary-panel__row">
+              <span>Gastos de gestión e IVA</span>
+              <strong>0,00 € (Incluido)</strong>
+            </div>
+
+            <div class="summary-panel__total-box">
+              <div class="summary-panel__total-label">
+                <span>TOTAL A PAGAR</span>
+                <small>Impuestos incluidos</small>
+              </div>
+              <strong class="summary-panel__total-amount" id="summary-total">83,00 €</strong>
+            </div>
+
+            <div>
+              <small style="display:block; margin-bottom:8px; color:#a9b2c7; font-size:0.75rem;">
+                Modalidad de Pago:
+              </small>
+              <div class="summary-panel__payment-options">
+                <button type="button" class="payment-option is-selected" data-mode="senal">
+                  <span class="payment-option__badge">Recomendado</span>
+                  <strong>Pagar Señal</strong>
+                  <small>Solo 20,00 € ahora</small>
+                </button>
+                <button type="button" class="payment-option" data-mode="total">
+                  <span class="payment-option__badge payment-option__badge--lime">100%</span>
+                  <strong>Pago Total</strong>
+                  <small id="payment-full-amount">83,00 € ahora</small>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--primary btn--full" id="confirm-booking">
+              Confirmar y Proceder al Pago
+            </button>
+
+            <div class="summary-panel__trust">
+              <p>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span><strong>Cancelación Gratuita</strong> hasta 48 horas antes de la sesión.</span>
+              </p>
+              <p>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Pasarela de pago cifrado SSL 256 bits (Bizum, Tarjeta, Apple Pay).</span>
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <div class="booking-toast" id="booking-toast" role="status" aria-live="polite">
+      <strong>¡Sesión pre-reservada!</strong>
+      <p id="toast-message">Tu plaza ha sido bloqueada durante 15 minutos.</p>
+    </div>
+
+    <footer class="site-footer" id="footer">
+      <div class="container--wide">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <a href="./index.html" class="site-footer__brand-logo">
+              <img src="./assets/logo-nightfall.png" alt="Logo Nightfall Escape" />
+              <span>Nightfall Escape</span>
+            </a>
+            <p>
+              Plataforma líder de escape rooms inmersivos y enigmas de alta tecnología en España.
+              Vive la intriga, desafía tus sentidos y desbloquea lo desconocido.
+            </p>
+          </div>
+
+          <div class="site-footer__column">
+            <h4>Explorar</h4>
+            <ul>
+              <li><a href="./index.html#experiencias">Salas Temáticas</a></li>
+              <li><a href="./reserva.html">Bonos de Regalo</a></li>
+              <li><a href="./reserva.html">Team Building Empresas</a></li>
+              <li><a href="./index.html#experiencias">Preguntas Frecuentes</a></li>
+            </ul>
+          </div>
+
+          <div class="site-footer__column">
+            <h4>Accesibilidad y Legal</h4>
+            <ul>
+              <li><a href="#">Compromiso de Accesibilidad PMR</a></li>
+              <li><a href="#">Términos del Servicio</a></li>
+              <li><a href="#">Política de Privacidad</a></li>
+              <li><a href="#">Gestión de Cookies</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p>© 2026 Nightfall Escape S.L. Todos los derechos reservados. Diseñado para amantes del misterio.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

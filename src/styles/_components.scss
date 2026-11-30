@@ -1,0 +1,941 @@
+@use "globals" as *;
+
+// botones: la base viene del mixin button()
+.btn {
+  @include focus-ring($semantic-info);
+
+  &--primary {
+    @include button($semantic-action-default, $semantic-text-primary, $semantic-action-hover);
+    box-shadow: 0 8px 24px rgba($semantic-action-default, 0.25);
+  }
+
+  &--secondary {
+    @include button($semantic-surface-raised, $semantic-text-primary, $primitive-dark-700, $semantic-border);
+  }
+
+  &--accent {
+    @include button($semantic-accent, $semantic-bg-default, #c8ff66);
+    font-weight: 700;
+  }
+
+  &--sm {
+    padding: $space-8 $space-16;
+    font-size: 0.8125rem;
+    border-radius: $radius-8;
+  }
+
+  &--full {
+    width: 100%;
+  }
+}
+
+// etiquetas sobre las imágenes de las salas
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: $radius-full;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+  backdrop-filter: blur(8px);
+
+  &--difficulty {
+    background-color: rgba($semantic-bg-default, 0.78);
+    border: 1px solid rgba($semantic-action-default, 0.45);
+    color: $semantic-action-hover;
+  }
+
+  &--warning {
+    background-color: rgba($semantic-bg-default, 0.78);
+    border: 1px solid rgba($semantic-accent, 0.45);
+    color: $semantic-accent;
+  }
+
+  &--tech {
+    background-color: rgba($semantic-bg-default, 0.78);
+    border: 1px solid rgba($semantic-info, 0.45);
+    color: $semantic-info;
+  }
+
+  &--recommended {
+    background-color: rgba($semantic-text-primary, 0.18);
+    color: $semantic-text-primary;
+    text-transform: uppercase;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+// home
+.hero {
+  padding: $space-64 0 $space-48;
+  text-align: center;
+  background: radial-gradient(circle at 50% 0%, rgba($semantic-action-default, 0.14) 0%, transparent 60%);
+
+  @include respond-to("small") {
+    padding: $space-40 0 $space-32;
+  }
+
+  &__content {
+    max-width: 820px;
+    margin: 0 auto;
+    @include flex-column($space-20);
+    align-items: center;
+  }
+
+  &__title {
+    font-size: clamp(2.125rem, 4.5vw, 3.5rem);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  &__subtitle {
+    max-width: 650px;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: $semantic-text-secondary;
+
+    @include respond-to("small") {
+      font-size: 1rem;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-16;
+    margin-top: $space-8;
+
+    @include respond-to("small") {
+      width: 100%;
+      flex-direction: column;
+
+      .btn {
+        width: 100%;
+      }
+    }
+  }
+
+  &__metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $space-16;
+    max-width: 896px;
+    margin: $space-48 auto 0;
+
+    @include respond-to("medium") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to("small") {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $space-12;
+      margin-top: $space-32;
+    }
+  }
+}
+
+.metric-card {
+  @include card-surface($semantic-surface-default, rgba($semantic-border, 0.6), $radius-12, $space-20);
+  text-align: left;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    border-color: rgba($semantic-info, 0.4);
+    transform: translateY(-2px);
+  }
+
+  &__value {
+    font-family: $font-heading;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: $semantic-info;
+    margin-bottom: $space-8;
+
+    @include respond-to("small") {
+      font-size: 1.75rem;
+    }
+  }
+
+  &__label {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: $semantic-text-secondary;
+  }
+}
+
+.booking-search {
+  margin-bottom: $space-48;
+
+  &__bar {
+    @include card-surface($semantic-surface-raised, $semantic-border, $radius-16, $space-20);
+    max-width: 1152px;
+    margin: 0 auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  &__form {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+    gap: $space-16;
+    align-items: end;
+
+    @include respond-to("medium") {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @include respond-to("small") {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.field-group {
+  @include flex-column($space-8);
+
+  label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $semantic-text-secondary;
+  }
+
+  select,
+  input {
+    width: 100%;
+    height: 44px;
+    padding: 0 $space-12;
+    border-radius: $radius-8;
+    border: 1px solid $semantic-border;
+    background-color: $semantic-surface-default;
+    color: $semantic-text-primary;
+    font-family: $font-body;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+      border-color: $semantic-action-default;
+    }
+  }
+}
+
+.experiences {
+  padding: $space-40 0;
+
+  &__header {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: $space-24;
+    align-items: end;
+    margin-bottom: $space-32;
+
+    @include respond-to("tablet-down") {
+      grid-template-columns: 1fr;
+      gap: $space-12;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    p {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: $semantic-text-secondary;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $grid-gutter;
+
+    @include respond-to("medium") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to("small") {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.experience-card {
+  @include card-surface($semantic-surface-default, $semantic-border, $radius-12, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba($semantic-action-default, 0.6);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  &__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.04);
+    }
+  }
+
+  &__badges {
+    position: absolute;
+    top: $space-12;
+    left: $space-12;
+    right: $space-12;
+    @include flex-between;
+    gap: $space-8;
+    pointer-events: none;
+  }
+
+  &__body {
+    padding: $space-20;
+    @include flex-column($space-12);
+    flex: 1;
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: $semantic-text-secondary;
+      flex: 1;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: $space-20;
+    padding-top: $space-8;
+    font-size: 0.75rem;
+    color: $semantic-text-secondary;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    svg {
+      color: $semantic-info;
+    }
+  }
+
+  &__footer {
+    padding: $space-16 $space-20 $space-20;
+    border-top: 1px solid rgba($semantic-border, 0.6);
+    @include flex-between;
+    gap: $space-12;
+  }
+
+  &__price {
+    @include flex-column(2px);
+
+    span {
+      font-size: 0.6875rem;
+      color: $semantic-text-secondary;
+    }
+
+    strong {
+      font-family: $font-heading;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: $semantic-text-primary;
+    }
+  }
+}
+
+.cta-banner {
+  padding: $space-40 0;
+
+  &__box {
+    @include card-surface($semantic-surface-default, $semantic-border, $radius-16, $space-64 $space-32);
+    text-align: center;
+    @include flex-column($space-16);
+    align-items: center;
+    background: radial-gradient(circle at 50% 0%, rgba($semantic-action-default, 0.12) 0%, $semantic-surface-default 70%);
+
+    @include respond-to("small") {
+      padding: $space-40 $space-20;
+    }
+  }
+
+  &__icon {
+    @include flex-center;
+    width: 56px;
+    height: 56px;
+    border-radius: $radius-12;
+    background-color: $semantic-surface-raised;
+    border: 1px solid $semantic-border;
+    color: $semantic-text-secondary;
+  }
+
+  h2 {
+    max-width: 660px;
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    line-height: 1.15;
+    font-weight: 700;
+  }
+
+  &__desc {
+    max-width: 560px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: $semantic-text-secondary;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-16;
+    margin-top: $space-8;
+
+    @include respond-to("small") {
+      width: 100%;
+      flex-direction: column;
+
+      .btn {
+        width: 100%;
+      }
+    }
+  }
+
+  &__trust {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-24;
+    margin-top: $space-16;
+    font-size: 0.75rem;
+    color: $semantic-text-secondary;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    svg {
+      color: $semantic-accent;
+    }
+  }
+}
+
+// pagina de reserva
+// calc con 81px para compensar el header fijo
+.reserva-page {
+  padding: calc(81px + #{$space-40}) 0 $space-64;
+}
+
+.selected-room {
+  @include card-surface($semantic-surface-default, $semantic-border, $radius-12, $space-16 $space-24);
+  @include flex-between;
+  gap: $space-16;
+  margin-bottom: $space-32;
+
+  @include respond-to("small") {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: $space-16;
+
+    img {
+      width: 64px;
+      height: 64px;
+      border-radius: $radius-8;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+  }
+
+  &__tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: $semantic-accent;
+    margin-bottom: 2px;
+  }
+
+  h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  &__duration {
+    font-size: 0.75rem;
+    color: $semantic-text-secondary;
+    margin-top: 2px;
+  }
+
+  &__change {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: $semantic-text-secondary;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: $semantic-text-primary;
+    }
+  }
+}
+
+.reserva-grid {
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: $grid-gutter;
+  align-items: start;
+
+  @include respond-to("tablet-down") {
+    grid-template-columns: 1fr;
+  }
+}
+
+.booking-workspace {
+  @include flex-column($space-24);
+
+  &__header {
+    @include flex-between;
+    flex-wrap: wrap;
+    gap: $space-16;
+
+    h2 {
+      font-size: 1.375rem;
+      display: flex;
+      align-items: center;
+      gap: $space-8;
+
+      svg {
+        color: $semantic-info;
+      }
+    }
+
+    p {
+      font-size: 0.8125rem;
+      color: $semantic-text-secondary;
+      margin-top: 4px;
+    }
+  }
+
+  &__legend {
+    display: flex;
+    align-items: center;
+    gap: $space-16;
+    font-size: 0.75rem;
+    color: $semantic-text-secondary;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    i {
+      width: 8px;
+      height: 8px;
+      border-radius: $radius-full;
+      display: inline-block;
+    }
+  }
+
+  &__panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-20;
+
+    @include respond-to("small") {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.calendar-card {
+  @include card-surface($semantic-surface-default, $semantic-border, $radius-12, $space-20);
+
+  &__top {
+    @include flex-between;
+    margin-bottom: $space-16;
+
+    strong {
+      font-family: $font-heading;
+      font-size: 0.9375rem;
+
+      span {
+        color: $semantic-info;
+        font-weight: 500;
+        font-size: 0.8125rem;
+      }
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: $space-8;
+
+    button {
+      @include flex-center;
+      width: 28px;
+      height: 28px;
+      border-radius: $radius-8;
+      border: 1px solid $semantic-border;
+      background-color: $semantic-surface-raised;
+      color: $semantic-text-secondary;
+      cursor: pointer;
+
+      &:hover {
+        color: $semantic-text-primary;
+        border-color: $semantic-action-default;
+      }
+    }
+  }
+
+  &__weekdays,
+  &__days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    text-align: center;
+  }
+
+  &__weekdays {
+    margin-bottom: $space-8;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $semantic-text-secondary;
+  }
+}
+
+.day-btn {
+  height: 36px;
+  border-radius: $radius-8;
+  border: 1px solid transparent;
+  background: transparent;
+  color: $semantic-text-secondary;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+  &.is-muted {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  &.is-available {
+    color: $semantic-accent;
+
+    &:hover {
+      background-color: rgba($semantic-accent, 0.12);
+    }
+  }
+
+  &.is-selected {
+    background-color: $semantic-action-default;
+    color: $semantic-text-primary;
+    box-shadow: 0 4px 12px rgba($semantic-action-default, 0.4);
+  }
+}
+
+.slots-card {
+  @include card-surface($semantic-surface-default, $semantic-border, $radius-12, $space-20);
+  @include flex-column($space-12);
+
+  &__header {
+    @include flex-between;
+    margin-bottom: $space-4;
+
+    h3 {
+      font-size: 0.9375rem;
+    }
+
+    span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: $semantic-accent;
+    }
+  }
+
+  &__list {
+    @include flex-column($space-8);
+  }
+
+  &__note {
+    margin-top: auto;
+    padding: $space-12;
+    border-radius: $radius-8;
+    background-color: rgba($semantic-surface-raised, 0.7);
+    border: 1px solid rgba($semantic-border, 0.8);
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: $semantic-text-secondary;
+    display: flex;
+    gap: $space-8;
+
+    svg {
+      color: $semantic-accent;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.slot-btn {
+  @include flex-between;
+  width: 100%;
+  padding: $space-12 $space-16;
+  border-radius: $radius-8;
+  border: 1px solid $semantic-border;
+  background-color: $semantic-surface-raised;
+  color: $semantic-text-primary;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover:not(.is-selected) {
+    border-color: $semantic-action-default;
+  }
+
+  &__tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $semantic-text-secondary;
+
+    &--lime {
+      color: $semantic-accent;
+    }
+
+    &--cyan {
+      color: $semantic-info;
+    }
+  }
+
+  &.is-selected {
+    background-color: $semantic-action-default;
+    border-color: $semantic-action-hover;
+    box-shadow: 0 6px 18px rgba($semantic-action-default, 0.35);
+  }
+}
+
+// resumen lateral (sticky en escritorio)
+.summary-panel {
+  @include card-surface($semantic-surface-default, $semantic-border, $radius-16, $space-24);
+  @include flex-column($space-16);
+  position: sticky;
+  top: 104px;
+
+  @include respond-to("tablet-down") {
+    position: static;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  &__mission {
+    padding-bottom: $space-12;
+    border-bottom: 1px solid rgba($semantic-border, 0.6);
+
+    small {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: $semantic-info;
+      margin-bottom: 4px;
+    }
+
+    strong {
+      font-size: 0.9375rem;
+    }
+  }
+
+  &__details {
+    @include flex-column($space-8);
+    padding: $space-12;
+    border-radius: $radius-8;
+    background-color: $semantic-bg-default;
+    border: 1px solid rgba($semantic-border, 0.5);
+  }
+
+  &__row {
+    @include flex-between;
+    font-size: 0.8125rem;
+    color: $semantic-text-secondary;
+
+    strong {
+      color: $semantic-text-primary;
+      font-weight: 600;
+    }
+
+    &--discount strong {
+      color: $semantic-accent;
+    }
+  }
+
+  &__total-box {
+    @include flex-between;
+    align-items: center;
+    padding: $space-16 $space-20;
+    border-radius: $radius-12;
+    background-color: $semantic-surface-raised;
+    border: 1px solid $semantic-border;
+    gap: $space-16;
+
+    .summary-panel__total-label {
+      @include flex-column(2px);
+
+      span {
+        font-family: $font-heading;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: $semantic-text-primary;
+      }
+
+      small {
+        font-size: 0.6875rem;
+        color: $semantic-text-secondary;
+      }
+    }
+
+    .summary-panel__total-amount {
+      font-family: $font-heading;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: $semantic-accent;
+      white-space: nowrap;
+    }
+  }
+
+  &__payment-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-12;
+  }
+
+  &__trust {
+    @include flex-column($space-8);
+    padding-top: $space-8;
+    font-size: 0.75rem;
+    color: $semantic-text-secondary;
+
+    p {
+      display: flex;
+      gap: $space-8;
+      line-height: 1.4;
+    }
+
+    svg {
+      color: $semantic-info;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.payment-option {
+  @include flex-column(4px);
+  text-align: left;
+  padding: $space-12;
+  border-radius: $radius-8;
+  border: 1px solid $semantic-border;
+  background-color: $semantic-surface-raised;
+  color: $semantic-text-primary;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  &__badge {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: $semantic-info;
+
+    &--lime {
+      color: $semantic-accent;
+    }
+  }
+
+  strong {
+    font-size: 0.8125rem;
+  }
+
+  small {
+    font-size: 0.75rem;
+    color: $semantic-text-secondary;
+  }
+
+  &.is-selected {
+    border-color: $semantic-action-default;
+    background-color: rgba($semantic-action-default, 0.14);
+  }
+}
+
+// aviso al confirmar reserva
+.booking-toast {
+  position: fixed;
+  bottom: $space-24;
+  right: $space-24;
+  z-index: 200;
+  @include card-surface($semantic-surface-raised, $semantic-accent, $radius-12, $space-16 $space-20);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  display: none;
+  max-width: 380px;
+
+  &.is-visible {
+    display: block;
+    animation: slideUp 0.25s ease-out;
+  }
+
+  strong {
+    display: block;
+    color: $semantic-accent;
+    margin-bottom: 4px;
+  }
+
+  p {
+    font-size: 0.8125rem;
+    color: $semantic-text-secondary;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
